@@ -1,0 +1,29 @@
+# ci-cd-team : déploiement à CHAQUE fusion dans main.
+# Une fusion n'est possible qu'avec CI verte + nom de branche conforme + reviews requises
+# (protection de main), donc tout ce qui arrive ici est déjà validé.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to production
+    runs-on: ubuntu-latest
+    environment: production   # Settings > Environments : approbation manuelle possible
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        run: |
+          echo "Déploiement du commit $GITHUB_SHA"
+          echo "Remplacer cette étape par la vraie commande (SSH, cloud, registry, Vercel...)."
+          echo "Déployé : $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
